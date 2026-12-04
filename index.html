@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>22-Player Squad | Huokaing Thara Football Club</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <h1><i class="fa-solid fa-shield-halved"></i> Huokaing Thara FC</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a href="index.html" class="en-text">Squad Home</a>
+                        <a href="index.html" class="kh-text" style="display:none;">ទំព័រដើមក្រុមកីឡាករ</a>
+                    </li>
+                    <li>
+                        <a href="squad-about.html" class="en-text">Squad About</a>
+                        <a href="squad-about.html" class="kh-text" style="display:none;">អំពីក្រុមកីឡាករ</a>
+                    </li>
+                    <li>
+                        <a href="squad.html" class="active en-text">Squad Roster</a>
+                        <a href="squad.html" class="active kh-text" style="display:none;">បញ្ជីកីឡាករ</a>
+                    </li>
+                    <li>
+                        <a href="leadership.html" class="en-text">Leadership</a>
+                        <a href="leadership.html" class="kh-text" style="display:none;">ថ្នាក់ដឹកនាំ</a>
+                    </li>
+                    <li>
+                        <a href="contact.html" class="en-text">Contact</a>
+                        <a href="contact.html" class="kh-text" style="display:none;">ទំនាក់ទំនង</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="lang-switch">
+                <button id="lang-btn" onclick="toggleLanguage()">🇰🇭 ខ្មែរ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <span class="badge en-text">22-Player Roster & Recruitment Slots</span>
+            <span class="badge kh-text" style="display:none;">បញ្ជីកីឡាករ ២២ រូប និងការជ្រើសរើស</span>
+
+            <h2 class="en-text">CLUB SQUAD ROSTER</h2>
+            <h2 class="kh-text" style="display:none;">បញ្ជីឈ្មោះក្រុមកីឡាករ</h2>
+
+            <p class="motto-text en-text">"Sport lives in peace, and sport is for health."</p>
+            <p class="motto-text kh-text" style="display:none;">«កីឡារស់នៅក្នុងសន្តិភាព ហើយកីឡានាំមកនូវសុខភាព»</p>
+        </div>
+    </section>
+
+    <!-- Coaching & Training Strip -->
+    <section class="coach-strip">
+        <div class="container strip-grid">
+            <div class="strip-item">
+                <i class="fa-solid fa-user-tie"></i>
+                <div>
+                    <span class="en-text"><strong>Head Coach:</strong> Mr. Seng Chhat (Recovering)</span>
+                    <span class="kh-text" style="display:none;"><strong>គ្រូបង្វឹក ៖ លោក សេង ឆាត</strong> (កំពុងសម្រាកព្យាបាល)</span>
+                </div>
+            </div>
+            <div class="strip-item">
+                <i class="fa-solid fa-user-gear"></i>
+                <div>
+                    <span class="en-text"><strong>Interim Coach & Founder:</strong> Mr. Huokaing Thara</span>
+                    <span class="kh-text" style="display:none;"><strong>គ្រូបង្វឹកបណ្តោះអាសន្ន និងស្ថាបនិក៖</strong> លោក ហួកាំង ថារ៉ា</span>
+                </div>
+            </div>
+            <div class="strip-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <span class="en-text"><strong>Training Base:</strong> Olympic Stadium (Opposite Old Court)</span>
+                    <span class="kh-text" style="display:none;"><strong>ទីលានហ្វឹកហាត់៖</strong> ពហុកីឡដ្ឋានអូឡាំពិក (ទល់មុខតុលាការចាស់)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Squad Roster & Filter Section -->
+    <section class="container section">
+        <div class="roster-header">
+            <h3 class="section-heading en-text">22-Player Squad Slots (Male & Female Trials Open)</h3>
+            <h3 class="section-heading kh-text" style="display:none;">តំណែងកីឡាករ ២២ រូប (បើកទទួលកីឡាករ និងកីឡាការិនី)</h3>
+
+            <div class="filter-bar" role="group" aria-label="Filter squad by position">
+                <button class="filter-btn active" data-filter="all" onclick="filterSquad('all', this)">
+                    <span class="en-text">All (22)</span>
+                    <span class="kh-text" style="display:none;">ទាំងអស់ (២២)</span>
+                </button>
+                <button class="filter-btn" data-filter="gk" onclick="filterSquad('gk', this)">
+                    <span class="en-text">Goalkeepers (3)</span>
+                    <span class="kh-text" style="display:none;">អ្នកចាំទី (៣)</span>
+                </button>
+                <button class="filter-btn" data-filter="def" onclick="filterSquad('def', this)">
+                    <span class="en-text">Defenders (7)</span>
+                    <span class="kh-text" style="display:none;">ខ្សែការពារ (៧)</span>
+                </button>
+                <button class="filter-btn" data-filter="mid" onclick="filterSquad('mid', this)">
+                    <span class="en-text">Midfielders (7)</span>
+                    <span class="kh-text" style="display:none;">ខ្សែបម្រើ (៧)</span>
+                </button>
+                <button class="filter-btn" data-filter="fwd" onclick="filterSquad('fwd', this)">
+                    <span class="en-text">Forwards (5)</span>
+                    <span class="kh-text" style="display:none;">ខ្សែប្រយុទ្ធ (៥)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="squad-grid" id="squad-grid">
+            <!-- Goalkeepers (3 Slots) -->
+            <article class="player-card" data-position="gk">
+                <div class="card-top">
+                    <span class="jersey-num">#01</span>
+                    <span class="pos-badge gk en-text">GK • Goalkeeper</span>
+                    <span class="pos-badge gk kh-text" style="display:none;">GK • អ្នកចាំទី</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #01</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០១</h4>
+                <p class="en-text">First-team goalkeeper slot open for male and female trialists at Olympic Stadium.</p>
+                <p class="kh-text" style="display:none;">តំណែងអ្នកចាំទីជម្រើសដំបូង បើកទទួលកីឡាករ និងកីឡាការិនីសាកល្បងនៅពហុកីឡដ្ឋានអូឡាំពិក។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="gk">
+                <div class="card-top">
+                    <span class="jersey-num">#12</span>
+                    <span class="pos-badge gk en-text">GK • Goalkeeper</span>
+                    <span class="pos-badge gk kh-text" style="display:none;">GK • អ្នកចាំទី</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #12</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១២</h4>
+                <p class="en-text">Reserve goalkeeper slot focused on reflexes, distribution, and box control.</p>
+                <p class="kh-text" style="display:none;">តំណែងអ្នកចាំទីបម្រុង ផ្តោតលើភាពរហ័សរហួន ការបញ្ជូនបាល់ និងការគ្រប់គ្រងតំបន់គ្រោះថ្នាក់។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="gk">
+                <div class="card-top">
+                    <span class="jersey-num">#22</span>
+                    <span class="pos-badge gk en-text">GK • Goalkeeper</span>
+                    <span class="pos-badge gk kh-text" style="display:none;">GK • អ្នកចាំទី</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #22</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #២២</h4>
+                <p class="en-text">Development goalkeeper slot completing the 22-player squad roster.</p>
+                <p class="kh-text" style="display:none;">តំណែងអ្នកចាំទីអភិវឌ្ឍន៍ ដើម្បីបំពេញបញ្ជីក្រុមកីឡាករ ២២ រូប។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <!-- Defenders (7 Slots) -->
+            <article class="player-card" data-position="def">
+                <div class="card-top">
+                    <span class="jersey-num">#02</span>
+                    <span class="pos-badge def en-text">DEF • Right Back</span>
+                    <span class="pos-badge def kh-text" style="display:none;">DEF • ខ្សែការពារស្តាំ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #02</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០២</h4>
+                <p class="en-text">Right fullback slot requiring pace, recovery runs, and disciplined flank coverage.</p>
+                <p class="kh-text" style="display:none;">តំណែងខ្សែការពារស្លាបស្តាំ ត្រូវការល្បឿន ការរត់ត្រឡប់ការពារ និងវិន័យតាមស្លាប។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="def">
+                <div class="card-top">
+                    <span class="jersey-num">#03</span>
+                    <span class="pos-badge def en-text">DEF • Left Back</span>
+                    <span class="pos-badge def kh-text" style="display:none;">DEF • ខ្សែការពារឆ្វេង</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #03</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០៣</h4>
+                <p class="en-text">Left fullback slot supporting defensive compactness and overlapping wide play.</p>
+                <p class="kh-text" style="display:none;">តំណែងខ្សែការពារស្លាបឆ្វេង គាំទ្រការការពាររឹងមាំ និងការឡើងជួយប្រយុទ្ធតាមស្លាប។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="def">
+                <div class="card-top">
+                    <span class="jersey-num">#04</span>
+                    <span class="pos-badge def en-text">DEF • Center Back</span>
+                    <span class="pos-badge def kh-text" style="display:none;">DEF • ខ្សែការពារកណ្តាល</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #04</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០៤</h4>
+                <p class="en-text">Central defender slot focused on aerial strength, marking, and calm distribution.</p>
+                <p class="kh-text" style="display:none;">តំណែងខ្សែការពារកណ្តាល ផ្តោតលើបាល់ខ្ពស់ ការតាមចាប់កីឡាករ និងការបញ្ជូនបាល់ចេញ។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="def">
+                <div class="card-top">
+                    <span class="jersey-num">#05</span>
+                    <span class="pos-badge def en-text">DEF • Center Back</span>
+                    <span class="pos-badge def kh-text" style="display:none;">DEF • ខ្សែការពារកណ្តាល</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #05</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០៥</h4>
+                <p class="en-text">Central defensive partner organizing the backline and intercepting through balls.</p>
+                <p class="kh-text" style="display:none;">ដៃគូខ្សែការពារកណ្តាល រៀបចំខ្សែការពារ និងស្ទាក់បាល់កាត់មុខ។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="def">
+                <div class="card-top">
+                    <span class="jersey-num">#13</span>
+                    <span class="pos-badge def en-text">DEF • Utility Defender</span>
+                    <span class="pos-badge def kh-text" style="display:none;">DEF • ខ្សែការពារពហុជំនាញ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #13</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១៣</h4>
+                <p class="en-text">Versatile defender capable of covering central and wide defensive roles.</p>
+                <p class="kh-text" style="display:none;">ខ្សែការពារពហុជំនាញ ដែលអាចលេងបានទាំងតំណែងកណ្តាល និងស្លាប។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="def">
+                <div class="card-top">
+                    <span class="jersey-num">#15</span>
+                    <span class="pos-badge def en-text">DEF • Center Back</span>
+                    <span class="pos-badge def kh-text" style="display:none;">DEF • ខ្សែការពារកណ្តាល</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #15</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១៥</h4>
+                <p class="en-text">Squad rotation center back reinforcing defensive depth across matches.</p>
+                <p class="kh-text" style="display:none;">ខ្សែការពារកណ្តាលបម្រុង ពង្រឹងភាពរឹងមាំរបស់តំបន់ការពារក្នុងការប្រកួត។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="def">
+                <div class="card-top">
+                    <span class="jersey-num">#18</span>
+                    <span class="pos-badge def en-text">DEF • Fullback</span>
+                    <span class="pos-badge def kh-text" style="display:none;">DEF • ខ្សែការពារស្លាប</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #18</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១៨</h4>
+                <p class="en-text">Squad rotation fullback supporting both flanks with high stamina.</p>
+                <p class="kh-text" style="display:none;">ខ្សែការពារស្លាបបម្រុង គាំទ្រទាំងស្លាបឆ្វេង និងស្តាំដោយកម្លាំងស៊ូទ្រាំខ្ពស់។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <!-- Midfielders (7 Slots) -->
+            <article class="player-card" data-position="mid">
+                <div class="card-top">
+                    <span class="jersey-num">#06</span>
+                    <span class="pos-badge mid en-text">MID • Defensive Mid</span>
+                    <span class="pos-badge mid kh-text" style="display:none;">MID • ខ្សែបម្រើការពារ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #06</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០៦</h4>
+                <p class="en-text">Holding midfielder shielding the defense and recycling possession cleanly.</p>
+                <p class="kh-text" style="display:none;">ខ្សែបម្រើការពារ ជួយបិទបាំងខ្សែការពារ និងគ្រប់គ្រងបាល់នៅកណ្តាលទីលាន។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="mid">
+                <div class="card-top">
+                    <span class="jersey-num">#08</span>
+                    <span class="pos-badge mid en-text">MID • Central Mid</span>
+                    <span class="pos-badge mid kh-text" style="display:none;">MID • ខ្សែបម្រើកណ្តាល</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #08</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០៨</h4>
+                <p class="en-text">Box-to-box central midfielder linking defense and attack across 90 minutes.</p>
+                <p class="kh-text" style="display:none;">ខ្សែបម្រើកណ្តាលរត់ពេញទីលាន ភ្ជាប់ការការពារ និងការវាយសម្រុកពេញ ៩០ នាទី។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="mid">
+                <div class="card-top">
+                    <span class="jersey-num">#10</span>
+                    <span class="pos-badge mid en-text">MID • Attacking Mid</span>
+                    <span class="pos-badge mid kh-text" style="display:none;">MID • ខ្សែបម្រើប្រយុទ្ធ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #10</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១០</h4>
+                <p class="en-text">Creative playmaker creating passing lanes and supporting forwards in the final third.</p>
+                <p class="kh-text" style="display:none;">ខ្សែបម្រើបង្កើតឱកាស បញ្ជូនបាល់មុតស្រួច និងគាំទ្រខ្សែប្រយុទ្ធនៅតំបន់គ្រោះថ្នាក់។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="mid">
+                <div class="card-top">
+                    <span class="jersey-num">#14</span>
+                    <span class="pos-badge mid en-text">MID • Central Mid</span>
+                    <span class="pos-badge mid kh-text" style="display:none;">MID • ខ្សែបម្រើកណ្តាល</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #14</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១៤</h4>
+                <p class="en-text">Central midfield rotation slot focused on ball retention and pressing discipline.</p>
+                <p class="kh-text" style="display:none;">ខ្សែបម្រើកណ្តាលបម្រុង ផ្តោតលើការរក្សាបាល់ និងការដាក់សម្ពាធប្រកបដោយវិន័យ។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="mid">
+                <div class="card-top">
+                    <span class="jersey-num">#16</span>
+                    <span class="pos-badge mid en-text">MID • Defensive Mid</span>
+                    <span class="pos-badge mid kh-text" style="display:none;">MID • ខ្សែបម្រើការពារ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #16</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១៦</h4>
+                <p class="en-text">Midfield anchor providing second-half energy and tactical balance.</p>
+                <p class="kh-text" style="display:none;">ខ្សែបម្រើការពារបម្រុង ផ្តល់ថាមពល និងតុល្យភាពយុទ្ធសាស្ត្រនៅតង់ទីពីរ។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="mid">
+                <div class="card-top">
+                    <span class="jersey-num">#19</span>
+                    <span class="pos-badge mid en-text">MID • Wide Mid</span>
+                    <span class="pos-badge mid kh-text" style="display:none;">MID • ខ្សែបម្រើស្លាប</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #19</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១៩</h4>
+                <p class="en-text">Wide midfielder stretching opposition defenses and tracking back on transitions.</p>
+                <p class="kh-text" style="display:none;">ខ្សែបម្រើស្លាប ពង្រីកការវាយសម្រុក និងរត់ត្រឡប់ជួយការពារពេលបាត់បង់បាល់។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="mid">
+                <div class="card-top">
+                    <span class="jersey-num">#21</span>
+                    <span class="pos-badge mid en-text">MID • Attacking Mid</span>
+                    <span class="pos-badge mid kh-text" style="display:none;">MID • ខ្សែបម្រើប្រយុទ្ធ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #21</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #២១</h4>
+                <p class="en-text">Attacking midfielder bringing quick combinations and set-piece delivery.</p>
+                <p class="kh-text" style="display:none;">ខ្សែបម្រើប្រយុទ្ធ នាំមកនូវការសហការលឿន និងការទាត់បាល់ពិន័យច្បាស់លាស់។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <!-- Forwards (5 Slots) -->
+            <article class="player-card" data-position="fwd">
+                <div class="card-top">
+                    <span class="jersey-num">#07</span>
+                    <span class="pos-badge fwd en-text">FWD • Right Winger</span>
+                    <span class="pos-badge fwd kh-text" style="display:none;">FWD • ខ្សែប្រយុទ្ធស្លាបស្តាំ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #07</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០៧</h4>
+                <p class="en-text">Right-sided forward driving direct runs, crosses, and high pressing.</p>
+                <p class="kh-text" style="display:none;">ខ្សែប្រយុទ្ធស្លាបស្តាំ ជំរុញការអូសបាល់ ការលើកបាល់កាត់មុខទី និងការដាក់សម្ពាធខ្ពស់។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="fwd">
+                <div class="card-top">
+                    <span class="jersey-num">#09</span>
+                    <span class="pos-badge fwd en-text">FWD • Center Forward</span>
+                    <span class="pos-badge fwd kh-text" style="display:none;">FWD • ខ្សែប្រយុទ្ធកណ្តាល</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #09</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #០៩</h4>
+                <p class="en-text">Primary striker leading the attack with hold-up play and clinical finishing.</p>
+                <p class="kh-text" style="display:none;">ខ្សែប្រយុទ្ធកណ្តាលដឹកនាំការវាយសម្រុក ដោយការគ្រប់គ្រងបាល់ និងការបញ្ចប់ទីច្បាស់លាស់។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="fwd">
+                <div class="card-top">
+                    <span class="jersey-num">#11</span>
+                    <span class="pos-badge fwd en-text">FWD • Left Winger</span>
+                    <span class="pos-badge fwd kh-text" style="display:none;">FWD • ខ្សែប្រយុទ្ធស្លាបឆ្វេង</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #11</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១១</h4>
+                <p class="en-text">Left-sided forward cutting inside to create shots and fast counterattacks.</p>
+                <p class="kh-text" style="display:none;">ខ្សែប្រយុទ្ធស្លាបឆ្វេង កាត់ចូលកណ្តាលដើម្បីស៊ុតបញ្ចូលទី និងវាយបកលឿន។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="fwd">
+                <div class="card-top">
+                    <span class="jersey-num">#17</span>
+                    <span class="pos-badge fwd en-text">FWD • Striker</span>
+                    <span class="pos-badge fwd kh-text" style="display:none;">FWD • ខ្សែប្រយុទ្ធ</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #17</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #១៧</h4>
+                <p class="en-text">Second striker slot supporting two-forward setups and late-game impact.</p>
+                <p class="kh-text" style="display:none;">តំណែងខ្សែប្រយុទ្ធទីពីរ គាំទ្រប្រព័ន្ធប្រយុទ្ធពីរនាក់ និងបង្កើនកម្លាំងវាយសម្រុកចុងម៉ោង។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+
+            <article class="player-card" data-position="fwd">
+                <div class="card-top">
+                    <span class="jersey-num">#20</span>
+                    <span class="pos-badge fwd en-text">FWD • Wing Forward</span>
+                    <span class="pos-badge fwd kh-text" style="display:none;">FWD • ខ្សែប្រយុទ្ធស្លាប</span>
+                </div>
+                <h4 class="en-text">Open Trial Slot — #20</h4>
+                <h4 class="kh-text" style="display:none;">តំណែងសាកល្បងបើកចំហ — #២០</h4>
+                <p class="en-text">Versatile wide forward offering pace on either wing across the 22-player squad.</p>
+                <p class="kh-text" style="display:none;">ខ្សែប្រយុទ្ធស្លាបពហុជំនាញ ផ្តល់ល្បឿនទាំងសងខាងក្នុងបញ្ជីកីឡាករ ២២ រូប។</p>
+                <span class="status-tag open en-text">Trials Open</span>
+                <span class="status-tag open kh-text" style="display:none;">បើកទទួលការសាកល្បង</span>
+            </article>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-banner">
+            <div>
+                <h4 class="en-text">Ready to Join Trials at Olympic Stadium?</h4>
+                <h4 class="kh-text" style="display:none;">ត្រៀមខ្លួនចូលរួមសាកល្បងនៅពហុកីឡដ្ឋានអូឡាំពិកហើយឬនៅ?</h4>
+                <p class="en-text">Open to male and female players in Phnom Penh. Connect with our coaching desk on Telegram or Facebook.</p>
+                <p class="kh-text" style="display:none;">បើកទទួលកីឡាករ និងកីឡាការិនីនៅរាជធានីភ្នំពេញ។ ទាក់ទងក្រុមការងារគ្រូបង្វឹកតាមរយៈ Telegram ឬ Facebook។</p>
+            </div>
+            <div class="cta-links">
+                <a href="https://t.me/huokaingthara" target="_blank" class="btn btn-primary">
+                    <i class="fa-brands fa-telegram"></i> Telegram
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61595626480906" target="_blank" class="btn btn-secondary">
+                    <i class="fa-brands fa-facebook"></i> Facebook
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3>Huokaing Thara FC</h3>
+                <p class="en-text">Official Website: <a href="https://tharahuokaing.github.io/huokaingthara_football_club/" target="_blank">tharahuokaing.github.io/huokaingthara_football_club/</a></p>
+                <p class="kh-text" style="display:none;">គេហទំព័រផ្លូវការ៖ <a href="https://tharahuokaing.github.io/huokaingthara_football_club/" target="_blank">tharahuokaing.github.io/huokaingthara_football_club/</a></p>
+            </div>
+            <div>
+                <h3 class="en-text">Social Media</h3>
+                <h3 class="kh-text" style="display:none;">បណ្តាញសង្គម</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/profile.php?id=61595626480906" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://t.me/huokaingthara" target="_blank" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Huokaing Thara Football Club. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
